@@ -29,3 +29,17 @@ export function csvNumber(cell,decimal='.') {
   if(decimal===','&&s.includes('.'))throw new Error('Check the decimal separator; thousands separators are not supported.');
   return Number(normalized);
 }
+/** Non-destructive data-quality profile. Repeated rows are flagged, never removed. */
+export function profileCSV(parsed,columns,decimal='.') {
+  if(!parsed||!Array.isArray(parsed.rows)||!Array.isArray(columns)||columns.some(i=>!Number.isInteger(i)||i<0||i>=parsed.headers.length))throw new Error('Invalid CSV profiling request.');
+  const seen=new Set();let duplicates=0;
+  const profiles=columns.map(index=>({index,observed:0,missing:0,invalid:0}));
+  let completePairs=0,incompletePairs=0,invalidPairs=0;
+  for(const row of parsed.rows){
+    const key=JSON.stringify(row);if(seen.has(key))duplicates++;else seen.add(key);
+    const states=[];
+    for(const p of profiles){try{const v=csvNumber(row[p.index],decimal);if(v===null){p.missing++;states.push('missing');}else{p.observed++;states.push('valid');}}catch{p.invalid++;states.push('invalid');}}
+    if(columns.length===2){if(states.includes('invalid'))invalidPairs++;else if(states.includes('missing'))incompletePairs++;else completePairs++;}
+  }
+  return {rows:parsed.rows.length,duplicates,columns:profiles,completePairs,incompletePairs,invalidPairs};
+}

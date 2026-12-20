@@ -81,7 +81,10 @@ export function welchT(a,b,confidence=.95) {
   if(se===0)throw new Error('Welch’s test is undefined when both sample variances are zero.');
   const df=(va+vb)**2/(va**2/(a.length-1)+vb**2/(b.length-1));
   const difference=ma-mb,t=difference/se,margin=tQuantile(confidence,df)*se;
-  return {n1:a.length,n2:b.length,mean1:ma,mean2:mb,difference,t,df,p:tP(t,df),confidence,lower:difference-margin,upper:difference+margin};
+  const pooledSD=Math.sqrt(((a.length-1)*variance(a)+(b.length-1)*variance(b))/(a.length+b.length-2));
+  const cohenD=pooledSD>0?difference/pooledSD:null;
+  const g=cohenD===null?null:cohenD*(1-3/(4*(a.length+b.length-2)-1));
+  return {n1:a.length,n2:b.length,mean1:ma,mean2:mb,difference,t,df,p:tP(t,df),confidence,lower:difference-margin,upper:difference+margin,cohenD,hedgesG:g};
 }
 function normalTail(x) {
   // Numerical Recipes approximation of erfc; absolute error below ~1.2e-7.
@@ -130,4 +133,51 @@ export function pearson(x,y) {
   const r=Math.max(-1,Math.min(1,sum(dx.map((v,i)=>v*dy[i]))/denominator)),df=x.length-2;
   const t=Math.abs(r)===1?Math.sign(r)*Infinity:r*Math.sqrt(df/(1-r*r));
   return {n:x.length,r,rSquared:r*r,df,p:tP(t,df)};
+}
+
+/** Paired-samples t test; signs and differences are explicitly A minus B. */
+export function pairedT(a,b,confidence=.95) {
+  numeric(a,2);numeric(b,2);
+  if(a.length!==b.length)throw new Error('Paired observations require equal sample lengths.');
+  const differences=a.map((v,i)=>v-b[i]);const ci=meanCI(differences,confidence);
+  const sd=Math.sqrt(variance(differences));
+  if(sd===0)throw new Error('Paired t-test is undefined when all paired differences are identical.');
+  const t=ci.mean/ci.se;
+  return {n:a.length,mean1:mean(a),mean2:mean(b),difference:ci.mean,sdDifference:sd,se:ci.se,t,df:ci.df,p:tP(t,ci.df),confidence,lower:ci.lower,upper:ci.upper,cohenDz:ci.mean/sd};
+}
+/** Assign average ranks, preserving each original observation's index. */
+export function rankValues(values){
+  numeric(values);
+  const sorted=values.map((v,index)=>({v,index})).sort((a,b)=>a.v-b.v);
+  const ranks=new Array(values.length);
+  for(let i=0;i<sorted.length;){
+    let j=i+1;while(j<sorted.length&&sorted[j].v===sorted[i].v)j++;
+    const rank=(i+1+j)/2;
+    for(let k=i;k<j;k++)ranks[sorted[k].index]=rank;
+    i=j;
+  }
+  return ranks;
+}
+export function rankAudit(a,b) {
+  numeric(a);numeric(b);
+  return rankValues([...a,...b]).map((rank,i)=>({group:i<a.length?'A':'B',index:i<a.length?i+1:i-a.length+1,value:i<a.length?a[i]:b[i-a.length],rank})).sort((a,b)=>a.rank-b.rank||a.group.localeCompare(b.group)||a.index-b.index);
+}
+/** Spearman rho with exact permutation p for <=8 pairs (absolute statistic).
+ * Larger samples use a t approximation and are explicitly marked as such. */
+export function spearman(x,y){
+  numeric(x,3);numeric(y,3);
+  if(x.length!==y.length)throw new Error('Paired observations require equal sample lengths.');
+  const a=rankValues(x),b=rankValues(y),base=pearson(a,b),n=a.length;
+  let p=base.p,method='Asymptotic t approximation',warning='The p-value is approximate; for small or tied samples prefer a permutation test.';
+  if(n<=8){
+    const ma=mean(a),mb=mean(b),dx=a.map(v=>v-ma),dy=b.map(v=>v-mb);
+    const denominator=Math.sqrt(sum(dx.map(v=>v*v))*sum(dy.map(v=>v*v)));
+    const cutoff=Math.abs(base.r)-1e-12;let count=0,total=0;
+    function permute(i){
+      if(i===n){const r=sum(dx.map((v,j)=>v*dy[j]))/denominator;if(Math.abs(r)>=cutoff)count++;total++;return;}
+      for(let j=i;j<n;j++){[dy[i],dy[j]]=[dy[j],dy[i]];permute(i+1);[dy[i],dy[j]]=[dy[j],dy[i]];}
+    }
+    permute(0);p=count/total;method='Exact permutation test (absolute rho)';warning=null;
+  }
+  return {n,rho:base.r,p,method,warning};
 }

@@ -1,0 +1,44 @@
+{
+  "format": "psystats-analysis-passport/v1",
+  "engineVersion": "0.2.0",
+  "input": {
+    "method": "mw",
+    "a": [
+      3,
+      4,
+      5,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "b": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "alpha": 0.05,
+    "confidence": 0.95
+  },
+  "result": {
+    "n1": 8,
+    "n2": 8,
+    "rankSum1": 44,
+    "rankSum2": 92,
+    "u1": 8,
+    "u2": 56,
+    "u": 8,
+    "rankBiserial": -0.75,
+    "z": 2.4771175004652304,
+    "p": 0.01324482822778183,
+    "method": "Normal approximation (tie and continuity corrected)",
+    "warning": "Small samples and/or ties: the approximate p-value may be imprecise. Consider a permutation test."
+  },
+  "sha256": "7bb498c5b16db9be3111753c25a2cf979272967f680b43d47f8893124fd574cc"
+}

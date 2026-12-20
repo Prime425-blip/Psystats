@@ -1,30 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free, open-source statistical analysis toolkit for psychology students and researchers.">
-  <title>PsyStats — Statistics for psychology</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open-source statistics, transparent calculation traces, and independently replayable analysis passports for psychology students.">
+<title>PsyStats — Reproducible statistics</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><a class="brand" href="./"><span class="mark">Ψ</span><span>PsyStats</span></a><a href="https://github.com/Prime425-blip/Psystats">View source ↗</a></header>
+<header><a class="brand" href="./"><span class="mark">Ψ</span><span>PsyStats</span></a><nav><select id="lang" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select><a href="https://github.com/Prime425-blip/Psystats" data-i="source">View source ↗</a></nav></header>
 <main>
-<section class="intro"><p class="eyebrow">OPEN-SOURCE STATISTICS TOOLKIT</p><h1>Understand your data.</h1><p>Run essential statistical analyses for psychology and behavioral science. Your data stays on your device.</p></section>
+<section class="hero"><div><p class="eyebrow" data-i="eyebrow">TRANSPARENT • REPRODUCIBLE • OPEN SOURCE</p><h1 data-i="hero">Understand your results.</h1><p data-i="subtitle">Statistics for psychology, with transparent calculations and verifiable analysis passports. Your data stays on your device.</p></div><div class="hero-actions"><button class="secondary" id="importPass" data-i="importPass">Open analysis passport</button><input id="passFile" type="file" accept=".json,application/json" hidden><button class="secondary" id="tryPass" data-i="tryPass">Verify demo passport</button></div></section>
+<div id="verification" class="verification" role="status" hidden></div>
 <div class="layout">
-  <section class="card inputs">
-    <h2>Analysis</h2>
-    <label for="analysis">Statistical method</label>
-    <select id="analysis"><option value="describe">Descriptive statistics</option><option value="ci">Confidence interval for a mean</option><option value="welch">Welch's independent samples t-test</option><option value="mw">Mann–Whitney U test</option><option value="pearson">Pearson correlation</option></select>
-    <p id="methodInfo" class="muted"></p>
-    <div class="import"><label for="file">Import a CSV file (optional)</label><input id="file" type="file" accept=".csv,text/csv,text/plain"><div id="csvOptions" hidden><label for="delimiter">Column separator</label><select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select><label for="decimal">Decimal separator</label><select id="decimal"><option value=".">Period (.)</option><option value=",">Comma (,)</option></select><label for="colA">First numeric column</label><select id="colA"></select><div id="csvSecond"><label for="colB">Second numeric column</label><select id="colB"></select></div><button id="loadCols" type="button" class="secondary">Load selected columns</button></div></div>
-    <div><label for="dataA" id="labelA">Sample A</label><textarea id="dataA" rows="5" spellcheck="false" placeholder="12&#10;15&#10;18&#10;21"></textarea></div>
-    <div id="second" hidden><label for="dataB" id="labelB">Sample B</label><textarea id="dataB" rows="5" spellcheck="false"></textarea></div>
-    <p class="muted">Paste one number per line or separate numbers with spaces. Use a period as the decimal separator.</p>
-    <div class="settings"><div id="alphaBox" hidden><label for="alpha">Significance level (α)</label><select id="alpha"><option value=".05">0.05</option><option value=".01">0.01</option><option value=".10">0.10</option></select></div><div id="confidenceBox" hidden><label for="confidence">Confidence level</label><select id="confidence"><option value=".95">95%</option><option value=".90">90%</option><option value=".99">99%</option></select></div></div>
-    <div class="actions"><button id="run">Calculate</button><button class="secondary" id="example">Use example</button></div><p id="error" role="alert"></p>
-  </section>
-  <section class="card results"><div class="result-head"><h2>Results</h2><button class="secondary" id="copy" disabled>Copy results</button></div><div id="result" aria-live="polite"><div class="empty"><span>Ψ</span><p>Enter data and run an analysis to see your results.</p></div></div><div id="chart"></div></section>
+<section class="card inputs">
+  <h2 data-i="analysis">Analysis</h2>
+  <details class="guide"><summary data-i="guide">Help me choose a method</summary><label for="goal" data-i="goal">Research question</label><select id="goal"><option value="summary" data-i="g1">Describe one variable</option><option value="estimate" data-i="g2">Estimate a population mean</option><option value="compare" data-i="g3">Compare two samples</option><option value="correlate" data-i="g4">Examine a relationship</option></select><div id="designBox" hidden><label for="design" data-i="design">Study design</label><select id="design"><option value="ind" data-i="ind">Independent samples</option><option value="pair" data-i="pair">Paired observations</option></select></div><div id="scaleBox" hidden><label for="scale" data-i="approach">Intended approach</label><select id="scale"><option value="metric" data-i="metric">Metric data / mean or linear association</option><option value="rank" data-i="rank">Ranks / ordinal or monotonic association</option></select></div><p id="recommendation" class="muted"></p><button id="applyGuide" class="secondary" type="button" data-i="applyGuide">Use recommendation</button></details>
+  <label for="analysis" data-i="method">Statistical method</label><select id="analysis"></select><p id="methodInfo" class="muted"></p>
+  <details class="import"><summary data-i="importCSV">Import a CSV file (optional)</summary><label for="file" data-i="csvFile">CSV file</label><input id="file" type="file" accept=".csv,text/csv,text/plain"><div id="csvOptions" hidden><label for="delimiter" data-i="delimiter">Column separator</label><select id="delimiter"><option value="auto" data-i="auto">Auto-detect</option><option value="," data-i="comma">Comma</option><option value=";" data-i="semicolon">Semicolon</option><option value="tab" data-i="tab">Tab</option></select><label for="decimal" data-i="decimal">Decimal separator</label><select id="decimal"><option value="." data-i="period">Period (.)</option><option value="," data-i="decimalComma">Comma (,)</option></select><label for="colA" data-i="colA">First numeric column</label><select id="colA"></select><div id="csvSecond"><label for="colB" data-i="colB">Second numeric column</label><select id="colB"></select></div><button id="loadCols" type="button" class="secondary" data-i="loadCols">Load selected columns</button><p class="muted" id="csvInfo"></p><div id="quality" class="quality"></div></div></details>
+  <div><label for="dataA" id="labelA">Sample A</label><textarea id="dataA" rows="5" spellcheck="false" placeholder="12&#10;15&#10;18&#10;21"></textarea></div>
+  <div id="second" hidden><label for="dataB" id="labelB">Sample B</label><textarea id="dataB" rows="5" spellcheck="false"></textarea></div>
+  <p class="muted" data-i="pasteHelp">Paste one number per line or separate numbers with spaces. Use a period as the decimal separator.</p>
+  <div class="settings"><div id="alphaBox" hidden><label for="alpha" data-i="alpha">Significance level (α)</label><select id="alpha"><option value=".05">0.05</option><option value=".01">0.01</option><option value=".10">0.10</option></select></div><div id="confidenceBox" hidden><label for="confidence" data-i="confidence">Confidence level</label><select id="confidence"><option value=".95">95%</option><option value=".90">90%</option><option value=".99">99%</option></select></div></div>
+  <div class="actions"><button id="run" data-i="calculate">Calculate</button><button class="secondary" id="example" data-i="example">Use example</button></div><p id="error" role="alert"></p>
+</section>
+<section class="card results"><div class="result-head"><div><p class="eyebrow" data-i="resultLabel">ANALYSIS OUTPUT</p><h2 data-i="results">Results</h2></div><button class="secondary" id="copy" disabled data-i="copy">Copy results</button></div><div id="result" aria-live="polite"></div><div id="chart"></div>
+  <section id="audit" class="audit" hidden><h3 data-i="audit">Calculation trace</h3><div id="steps"></div><div id="auditTable"></div></section>
+  <section class="passport" id="exportBox" hidden><div class="passport-title"><span class="passmark">✓</span><div><h3 data-i="passport">Analysis passport</h3><p class="muted" data-i="passportDesc">Save a replayable snapshot or export a readable report.</p></div></div><div class="actions"><button id="exportPass" data-i="exportPass">Export passport (.json)</button><button class="secondary" id="exportReport" data-i="exportReport">Export report (.md)</button></div><p class="muted" data-i="privacy">Passports contain raw data. Save and share only if permitted. The SHA-256 checksum detects accidental or unauthenticated edits, not authorship or authenticity.</p></section>
+</section>
 </div>
-<footer>Built for learning and reproducible analysis. Not a substitute for checking study design, test assumptions, or specialist statistical advice. <a href="https://github.com/Prime425-blip/Psystats/issues">Report an issue</a>.</footer>
+<footer><span data-i="footer">Educational software. Validate study design, assumptions, and unusual datasets independently.</span> <a href="https://github.com/Prime425-blip/Psystats/issues" data-i="issue">Report an issue</a> · v0.2.0</footer>
 </main><script type="module" src="app.mjs"></script>
 </body></html>
