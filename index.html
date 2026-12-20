@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, open-source statistical analysis toolkit for psychology students and researchers.">
+  <title>PsyStats — Statistics for psychology</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><a class="brand" href="./"><span class="mark">Ψ</span><span>PsyStats</span></a><a href="https://github.com/Prime425-blip/Psystats">View source ↗</a></header>
+<main>
+<section class="intro"><p class="eyebrow">OPEN-SOURCE STATISTICS TOOLKIT</p><h1>Understand your data.</h1><p>Run essential statistical analyses for psychology and behavioral science. Your data stays on your device.</p></section>
+<div class="layout">
+  <section class="card inputs">
+    <h2>Analysis</h2>
+    <label for="analysis">Statistical method</label>
+    <select id="analysis"><option value="describe">Descriptive statistics</option><option value="ci">Confidence interval for a mean</option><option value="welch">Welch's independent samples t-test</option><option value="mw">Mann–Whitney U test</option><option value="pearson">Pearson correlation</option></select>
+    <p id="methodInfo" class="muted"></p>
+    <div class="import"><label for="file">Import a CSV file (optional)</label><input id="file" type="file" accept=".csv,text/csv,text/plain"><div id="csvOptions" hidden><label for="delimiter">Column separator</label><select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select><label for="decimal">Decimal separator</label><select id="decimal"><option value=".">Period (.)</option><option value=",">Comma (,)</option></select><label for="colA">First numeric column</label><select id="colA"></select><div id="csvSecond"><label for="colB">Second numeric column</label><select id="colB"></select></div><button id="loadCols" type="button" class="secondary">Load selected columns</button></div></div>
+    <div><label for="dataA" id="labelA">Sample A</label><textarea id="dataA" rows="5" spellcheck="false" placeholder="12&#10;15&#10;18&#10;21"></textarea></div>
+    <div id="second" hidden><label for="dataB" id="labelB">Sample B</label><textarea id="dataB" rows="5" spellcheck="false"></textarea></div>
+    <p class="muted">Paste one number per line or separate numbers with spaces. Use a period as the decimal separator.</p>
+    <div class="settings"><div id="alphaBox" hidden><label for="alpha">Significance level (α)</label><select id="alpha"><option value=".05">0.05</option><option value=".01">0.01</option><option value=".10">0.10</option></select></div><div id="confidenceBox" hidden><label for="confidence">Confidence level</label><select id="confidence"><option value=".95">95%</option><option value=".90">90%</option><option value=".99">99%</option></select></div></div>
+    <div class="actions"><button id="run">Calculate</button><button class="secondary" id="example">Use example</button></div><p id="error" role="alert"></p>
+  </section>
+  <section class="card results"><div class="result-head"><h2>Results</h2><button class="secondary" id="copy" disabled>Copy results</button></div><div id="result" aria-live="polite"><div class="empty"><span>Ψ</span><p>Enter data and run an analysis to see your results.</p></div></div><div id="chart"></div></section>
+</div>
+<footer>Built for learning and reproducible analysis. Not a substitute for checking study design, test assumptions, or specialist statistical advice. <a href="https://github.com/Prime425-blip/Psystats/issues">Report an issue</a>.</footer>
+</main><script type="module" src="app.mjs"></script>
+</body></html>
