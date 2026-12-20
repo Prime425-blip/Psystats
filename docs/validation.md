@@ -2,6 +2,16 @@
 
 PsyStats v0.2.0 is a learning and open-source research-support prototype, not a fully validated replacement for professional statistical software.
 
+## Expanded reference corpus
+
+The repository includes 48 deterministic synthetic fixtures spanning all seven available methods, various sample sizes, ties, different confidence levels, and paired/independent designs. The data are generated with NumPy 2.3.5 using seed 20261220, and reference outputs are computed with SciPy 1.17.0. Exact small-sample Spearman p-values are computed by enumerating the absolute statistic over permutations, independently of the JavaScript algorithm.
+
+- Regenerator: [tools/generate-reference-cases.py](../tools/generate-reference-cases.py)
+- Fixtures: [tests/fixtures/scipy-reference.json](../tests/fixtures/scipy-reference.json)
+- Test runner: [tests/reference.test.mjs](../tests/reference.test.mjs)
+
+Each fixture specifies its tolerance and expected key statistics. This is a broader check, not an assurance of correctness for every dataset, and does not constitute independent peer review.
+
 ## Numerical reference cases
 
 The automated fixture tests include values calculated using SciPy 1.17.0.

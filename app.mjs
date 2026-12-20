@@ -115,7 +115,7 @@ function recommend(){
   $('recommendation').textContent=key?tr('choose')+' '+methods[key].name[lang]+'. '+tr('guideNote'):tr('unsupported');
 }
 function refreshCSV(){
-  if(!csvText)return;const s=$('delimiter').value;parsed=null;parsed=parseCSV(csvText,s==='auto'?undefined:s==='tab'?'\t':s);
+  if(!csvText)return;const s=$('delimiter').value;parsed=null;$('csvOptions').hidden=true;$('quality').replaceChildren();parsed=parseCSV(csvText,s==='auto'?undefined:s==='tab'?'\t':s);
   ['colA','colB'].forEach((id,j)=>{$(id).replaceChildren();parsed.headers.forEach((v,i)=>{const o=element('option','',v.trim()||'Column '+(i+1));o.value=i;$(id).append(o);});$(id).selectedIndex=Math.min(j,parsed.headers.length-1);});$('csvOptions').hidden=false;showQuality();
 }
 function selectedProfile(){
@@ -160,7 +160,7 @@ for(const id of ['goal','design','scale'])$(id).addEventListener('change',recomm
 $('applyGuide').addEventListener('click',()=>{$('analysis').value=$('applyGuide').dataset.method;provenance=null;updateLabels();invalidate();showQuality();});
 $('run').addEventListener('click',run);
 $('example').addEventListener('click',()=>{provenance=null;const ex=methods[$('analysis').value].example;$('dataA').value=ex[0].split(' ').join('\n');$('dataB').value=(ex[1]||'').split(' ').join('\n');run();});
-$('file').addEventListener('change',async()=>{try{const file=$('file').files[0];if(!file)return;if(file.size>5_000_000)throw new Error('Choose a CSV smaller than 5 MB.');csvText=await file.text();refreshCSV();$('error').textContent='';}catch(e){$('error').textContent=e.message;}});
+$('file').addEventListener('change',async()=>{try{const file=$('file').files[0];if(!file)return;parsed=null;csvText='';$('csvOptions').hidden=true;$('quality').replaceChildren();if(file.size>5_000_000)throw new Error('Choose a CSV smaller than 5 MB.');csvText=await file.text();refreshCSV();$('error').textContent='';}catch(e){$('error').textContent=e.message;}});
 $('delimiter').addEventListener('change',()=>{try{refreshCSV();$('error').textContent='';}catch(e){$('error').textContent=e.message;}});
 for(const id of ['colA','colB','decimal'])$(id).addEventListener('change',showQuality);
 $('loadCols').addEventListener('click',()=>{try{

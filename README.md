@@ -2,7 +2,7 @@
 
 **Reproducible, explainable statistics for psychology and behavioral-science education.**
 
-[Open the web application](https://prime425-blip.github.io/Psystats/) · [Methods and validation](docs/validation.md) · [Analysis passport format](docs/analysis-passport.md)
+[Open the web application](https://prime425-blip.github.io/Psystats/) · [Methods and validation](docs/validation.md) · [Analysis passport format](docs/analysis-passport.md) · [JavaScript API](docs/api.md)
 
 PsyStats is a free, MIT-licensed toolkit that runs in the browser without a backend, account, analytics, or external dependencies. It combines common statistics with transparent calculations, non-destructive CSV data-quality checks, and replayable analysis passports.
 
@@ -29,6 +29,12 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000>. SHA-256 verification requires HTTPS or localhost. No JavaScript dependencies need installation.
+
+## Reusable JavaScript library
+
+The numerical engine is available as a dependency-free ESM package with a public API, TypeScript declarations, and a standalone passport-verification command. The proposed npm name is `psystats-reproducible`; this repository is being prepared for npm publishing, and a registry listing is not claimed before publication.
+
+See [API documentation](docs/api.md) and [the executable example](examples/library-usage.mjs). Run `npm pack` to produce the distributable tarball and `npm run smoke-package` to exercise a clean consumer installation without network access.
 
 ## Methods
 
@@ -59,7 +65,13 @@ npm test
 npm run verify -- examples/mann-whitney-passport.json
 ```
 
-The tests cover analytical cases, SciPy 1.17 benchmark values, CSV behavior, rank calculations, provenance consistency, replay and corruption detection. The command-line tool exits with a nonzero status on verification failure.
+The suite contains 73 tests, including 48 deterministic synthetic reference fixtures independently generated with SciPy 1.17.0, analytical cases, CSV behavior, rank calculations, provenance consistency, checksum and replay checks, and public package API tests. It is not a comprehensive numerical certification. The command-line tool exits with a nonzero status on verification failure.
+
+To regenerate the reference fixtures with installed NumPy and SciPy, run `python3 tools/generate-reference-cases.py`. The source, random seed and dependency versions are retained with the fixtures. See [validation notes](docs/validation.md).
+
+## Cite this software
+
+A [CITATION.cff](CITATION.cff) file provides citation metadata without inventing a DOI. Record the engine version and a verified analysis passport when appropriate. Do not share participant observations without permission.
 
 ## Contributing
 

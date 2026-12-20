@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use PsyStats in educational or research-support work, please cite this software and record its version."
+title: "PsyStats"
+version: 0.2.0
+type: software
+authors:
+  - name: "PsyStats contributors"
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/Prime425-blip/Psystats"
+url: "https://prime425-blip.github.io/Psystats/"
+abstract: "Open-source, explainable statistical analysis toolkit for psychology and behavioral science, with reproducible analysis passports and transparent calculation traces."
+keywords:
+  - reproducible research
+  - statistics education
+  - psychology
+  - open source

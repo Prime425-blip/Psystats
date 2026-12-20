@@ -1,16 +1,64 @@
 {
-  "name": "psystats",
+  "name": "psystats-reproducible",
   "version": "0.2.0",
-  "private": true,
-  "description": "Open-source statistical analysis toolkit for psychology students and researchers",
+  "description": "Dependency-free, explainable statistics and replayable analysis passports for psychology and behavioral science",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://prime425-blip.github.io/Psystats/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Prime425-blip/Psystats.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Prime425-blip/Psystats/issues"
+  },
+  "keywords": [
+    "statistics",
+    "psychology",
+    "reproducibility",
+    "research",
+    "mann-whitney",
+    "t-test",
+    "csv",
+    "scientific-computing"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./library.mjs",
+      "default": "./library.mjs"
+    }
+  },
+  "types": "./index.d.ts",
+  "bin": {
+    "psystats-verify": "./tools/verify-passport.mjs"
+  },
+  "files": [
+    "library.mjs",
+    "index.d.ts",
+    "analysis.mjs",
+    "stats.mjs",
+    "csv.mjs",
+    "passport.mjs",
+    "tools/verify-passport.mjs",
+    "examples/mann-whitney-passport.json",
+    "docs/api.md",
+    "docs/analysis-passport.md",
+    "docs/validation.md",
+    "CITATION.cff",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "start": "python3 -m http.server 8000",
-    "verify": "node tools/verify-passport.mjs"
+    "verify": "node tools/verify-passport.mjs",
+    "example": "node examples/library-usage.mjs",
+    "smoke-package": "node tools/smoke-package.mjs"
   },
-  "engines": {
-    "node": ">=20"
+  "publishConfig": {
+    "access": "public"
   }
 }
